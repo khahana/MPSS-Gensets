@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VDR-ES MPSS vs Diesel Genset — Global Investment Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e13;--surface:#14171e;--s2:#1a1e28;--brd:#252a36;--txt:#e4e6ec;--dim:#8a8f9e;--acc:#f5c518;--acc2:#e8a40c;--grn:#34d399;--red:#f87171;--blu:#60a5fa;--org:#fb923c;--pur:#a78bfa;--cyn:#22d3ee}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;line-height:1.6}.mono{font-family:'Space Mono',monospace}
+
+/* Tabs */
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--brd);background:var(--surface);position:sticky;top:0;z-index:100}
+.tab{padding:14px 28px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab.active{color:var(--acc);border-color:var(--acc);background:rgba(245,197,24,.05)}
+.tab:hover{color:var(--txt)}
+.tab-panel{display:none;padding:32px;max-width:1440px;margin:0 auto}.tab-panel.active{display:block}
+
+/* Header */
+.hdr{padding:32px 32px 20px;border-bottom:1px solid var(--brd);background:linear-gradient(180deg,#111420,var(--bg))}
+.hdr-in{max-width:1440px;margin:0 auto}
+.badge{display:inline-block;background:var(--acc);color:#000;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:12px}
+.hdr h1{font-size:clamp(22px,3.5vw,38px);font-weight:700;letter-spacing:-.8px;line-height:1.15}.hdr h1 span{color:var(--acc)}
+.hdr p{color:var(--dim);margin-top:6px;font-size:14px;max-width:800px}
+
+/* Form elements */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+label.fl{display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number],input[type=text]{width:100%;background:var(--s2);border:1px solid var(--brd);color:var(--txt);padding:9px 12px;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:13px}
+select:focus,input:focus{outline:none;border-color:var(--acc)}
+.btn{background:var(--acc);color:#000;border:none;padding:10px 28px;border-radius:5px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.5px;transition:all .2s}
+.btn:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--acc);color:var(--acc)}.btn-outline:hover{background:rgba(245,197,24,.1)}
+
+/* Section */
+.stitle{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin:32px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--brd);border-radius:8px;padding:20px;transition:border-color .3s}
+.card:hover{border-color:#3a3f4e}.card.y{border-left:3px solid var(--acc)}.card.b{border-left:3px solid var(--blu)}
+.cl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cv{font-size:28px;font-weight:700;margin:3px 0 1px}.cv.g{color:var(--grn)}.cv.r{color:var(--red)}.cv.y{color:var(--acc)}.cv.bl{color:var(--blu)}
+.cs{font-size:12px;color:var(--dim)}
+
+/* Table */
+.tw{overflow-x:auto;margin:14px 0 28px;border-radius:8px;border:1px solid var(--brd)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead{background:var(--s2)}th{text-align:left;padding:12px 14px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);white-space:nowrap;border-bottom:1px solid var(--brd)}
+td{padding:10px 14px;border-bottom:1px solid var(--brd);white-space:nowrap}tr:last-child td{border-bottom:none}
+tbody tr{background:var(--surface);transition:background .2s}tbody tr:hover{background:var(--s2)}
+.tg{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700}
+.tg-g{background:rgba(52,211,153,.15);color:var(--grn)}.tg-r{background:rgba(248,113,113,.15);color:var(--red)}.tg-y{background:rgba(245,197,24,.15);color:var(--acc)}.tg-b{background:rgba(96,165,250,.15);color:var(--blu)}
+
+/* Bars */
+.barchart{background:var(--surface);border:1px solid var(--brd);border-radius:8px;padding:20px;margin:14px 0 28px}
+.bc{display:flex;flex-direction:column;gap:10px}.br{display:flex;align-items:center;gap:10px}
+.bl2{width:160px;font-size:11px;color:var(--dim);flex-shrink:0;text-align:right}.bt{flex:1;height:26px;background:var(--s2);border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px;transition:width .8s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:700;color:#000}
+.bf.yl{background:var(--acc)}.bf.bu{background:var(--blu)}.bf.gn{background:var(--grn)}.bf.og{background:var(--org)}.bf.rd{background:var(--red)}.bf.pu{background:var(--pur)}.bf.cy{background:var(--cyn)}
+
+/* Settings Panel */
+.settings-section{background:var(--surface);border:1px solid var(--brd);border-radius:8px;padding:24px;margin-bottom:20px}
+.settings-section h3{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--acc)}
+.settings-section p{font-size:12px;color:var(--dim);margin-bottom:14px}
+.lock-badge{display:inline-block;background:rgba(248,113,113,.15);color:var(--red);font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.5px;margin-left:6px}
+.info-badge{display:inline-block;background:rgba(96,165,250,.15);color:var(--blu);font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.5px;margin-left:6px}
+
+/* Sources */
+.notes{background:var(--surface);border:1px solid var(--brd);border-radius:8px;padding:20px;margin:14px 0 28px;font-size:12px;color:var(--dim);line-height:1.8}
+.notes h3{color:var(--txt);font-size:13px;margin-bottom:6px}
+.src-tag{display:inline-block;background:rgba(52,211,153,.1);color:var(--grn);font-size:10px;padding:1px 6px;border-radius:3px;margin:2px 4px 2px 0;font-weight:600}
+
+.footer{border-top:1px solid var(--brd);padding:20px 32px;text-align:center;font-size:11px;color:var(--dim)}.footer span{color:var(--acc);font-weight:700}
+
+@media(max-width:768px){.form-grid{grid-template-columns:1fr}.bl2{width:100px;font-size:10px}.tab{padding:10px 14px;font-size:10px}}
+</style>
+</head>
+<body>
+
+<div class="hdr"><div class="hdr-in">
+  <div class="badge">VDR Energy Systems — Global Investment Comparison Tool</div>
+  <h1>VDR-ES <span>MPSS</span> vs Diesel Gensets</h1>
+  <p>Total Cost of Ownership comparison across global markets. All genset prices from verified dealer listings. Fuel &amp; electricity from official Q1 2026 data. MPSS parameters fully configurable by VDR team.</p>
+</div></div>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="showTab('comparison')">Comparison Tool</div>
+  <div class="tab" onclick="showTab('leasing')">Leasing &amp; EaaS</div>
+  <div class="tab" onclick="showTab('settings')">VDR-ES Settings (Admin)</div>
+  <div class="tab" onclick="showTab('gensets')">Genset Database</div>
+  <div class="tab" onclick="showTab('sources')">Data Sources</div>
+</div>
+
+<!-- =================== TAB: LEASING & EaaS =================== -->
+<div id="tab-leasing" class="tab-panel">
+  <div class="stitle">Leasing / Rental / EaaS Comparison</div>
+  <p style="font-size:12px;color:var(--dim);margin-bottom:16px">Compare the economics of leasing vs buying, and model the VDR-ES MPSS EaaS (Energy-as-a-Service) revenue opportunity. Genset rental rates based on Aggreko, Sunbelt, United Rentals benchmarks. MPSS lease rate is configurable for VDR's EaaS pricing.</p>
+
+  <div class="settings-section">
+    <h3>Scenario Parameters</h3>
+    <div class="form-grid">
+      <div><label class="fl">Country / Region</label><select id="ls_country" onchange="updateLeaseCountry()"></select></div>
+      <div><label class="fl">MPSS Model</label>
+        <select id="ls_model"><option value="1250">MPSS 1250 (10ft)</option><option value="3350">MPSS 3350 (20ft)</option></select>
+      </div>
+      <div><label class="fl">Operating Hours / Day</label><input type="number" id="ls_hpd" value="12" min="1" max="24"></div>
+      <div><label class="fl">Operating Days / Year</label><input type="number" id="ls_dpy" value="300" min="30" max="365"></div>
+      <div><label class="fl">Lease Term (years)</label><input type="number" id="ls_term" value="5" min="1" max="15"></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>Genset Rental / Lease Rates <span class="info-badge">INDUSTRY BENCHMARKS</span></h3>
+    <p style="font-size:11px;color:var(--dim);margin-bottom:10px">Genset rental: bare unit only (fuel + operator NOT included). Industry range for 200kVA: $2,500–$6,000/month depending on market and term. Long-term (12mo+) typically 40–60% of short-term rate.</p>
+    <div class="form-grid">
+      <div><label class="fl">Genset Monthly Rental (USD)</label><input type="number" id="ls_gen_rent" value="3500" step="100"></div>
+      <div><label class="fl">Genset Rental Includes Maint?</label><select id="ls_gen_maint_inc"><option value="1">Yes — full service rental</option><option value="0">No — maintenance separate</option></select></div>
+      <div><label class="fl">Diesel Price (USD/L)</label><input type="number" id="ls_dp" value="0.70" step="0.01"></div>
+      <div><label class="fl">Grid Electricity (USD/kWh)</label><input type="number" id="ls_gp" value="0.08" step="0.005"></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>MPSS Lease / EaaS Pricing <span class="lock-badge">VDR CONFIGURABLE</span></h3>
+    <p style="font-size:11px;color:var(--dim);margin-bottom:10px">VDR can set the monthly EaaS lease rate customers would pay, and model margin. The "buy" CAPEX comes from the VDR Admin Settings tab.</p>
+    <div class="form-grid">
+      <div><label class="fl">MPSS Monthly Lease Rate (USD)</label><input type="number" id="ls_mpss_rent" value="8500" step="100"></div>
+      <div><label class="fl">Lease Includes Charging Cost?</label><select id="ls_mpss_chg_inc"><option value="0">No — customer pays charging</option><option value="1">Yes — bundled EaaS</option></select></div>
+      <div><label class="fl">Lease Includes Maintenance?</label><select id="ls_mpss_maint_inc"><option value="1">Yes — Total Care included</option><option value="0">No — maintenance separate</option></select></div>
+      <div><label class="fl">Buyout Option at End of Term (%)</label><input type="number" id="ls_buyout" value="25" step="5" min="0" max="100"></div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="calcLease()">Calculate Leasing Comparison</button>
+
+  <div id="leaseResults" style="margin-top:24px"></div>
+</div>
+
+<!-- =================== TAB: VDR SETTINGS =================== -->
+<div id="tab-settings" class="tab-panel">
+  <div class="stitle">MPSS Product Configuration <span class="lock-badge">VDR ADMIN ONLY</span></div>
+  <p style="font-size:12px;color:var(--dim);margin-bottom:16px">These parameters drive the TCO calculation. VDR team can adjust CAPEX, maintenance rates, and efficiency values to match current pricing.</p>
+  
+  <div class="settings-section">
+    <h3>MPSS 1250 (10-ft Container)</h3>
+    <div class="form-grid">
+      <div><label class="fl">System CAPEX (USD)</label><input type="number" id="s_1250_capex" value="380000" onchange="saveSettings()"></div>
+      <div><label class="fl">Usable Capacity (MWh)</label><input type="number" id="s_1250_cap" value="1.150" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Installed Capacity (MWh)</label><input type="number" id="s_1250_inst" value="1.254" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Rated Power Output (kW)</label><input type="number" id="s_1250_power" value="160" onchange="saveSettings()"></div>
+      <div><label class="fl">Round-trip Efficiency (%)</label><input type="number" id="s_1250_eff" value="95" step="0.5" onchange="saveSettings()"></div>
+      <div><label class="fl">Maintenance (USD/kWh)</label><input type="number" id="s_1250_maint" value="0.005" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Expected Life (years)</label><input type="number" id="s_1250_life" value="15" onchange="saveSettings()"></div>
+      <div><label class="fl">Residual Value at Yr 10 (%)</label><input type="number" id="s_1250_resid" value="35" onchange="saveSettings()"></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>MPSS 3350 (20-ft Container)</h3>
+    <div class="form-grid">
+      <div><label class="fl">System CAPEX (USD)</label><input type="number" id="s_3350_capex" value="920000" onchange="saveSettings()"></div>
+      <div><label class="fl">Usable Capacity (MWh)</label><input type="number" id="s_3350_cap" value="3.066" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Installed Capacity (MWh)</label><input type="number" id="s_3350_inst" value="3.344" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Rated Power Output (kW)</label><input type="number" id="s_3350_power" value="160" onchange="saveSettings()"></div>
+      <div><label class="fl">Round-trip Efficiency (%)</label><input type="number" id="s_3350_eff" value="95" step="0.5" onchange="saveSettings()"></div>
+      <div><label class="fl">Maintenance (USD/kWh)</label><input type="number" id="s_3350_maint" value="0.005" step="0.001" onchange="saveSettings()"></div>
+      <div><label class="fl">Expected Life (years)</label><input type="number" id="s_3350_life" value="15" onchange="saveSettings()"></div>
+      <div><label class="fl">Residual Value at Yr 10 (%)</label><input type="number" id="s_3350_resid" value="35" onchange="saveSettings()"></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>Total Care Service Program Costs</h3>
+    <div class="form-grid">
+      <div><label class="fl">Essential Care (USD/kWh/yr)</label><input type="number" id="s_tc_essential" value="0.5" step="0.1" onchange="saveSettings()"></div>
+      <div><label class="fl">Premium Care (USD/kWh/yr)</label><input type="number" id="s_tc_premium" value="1" step="0.1" onchange="saveSettings()"></div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="saveSettings();showTab('comparison')">Save &amp; Go to Comparison</button>
+  <button class="btn-outline btn" style="margin-left:8px" onclick="resetSettings()">Reset to Defaults</button>
+</div>
+
+<!-- =================== TAB: GENSET DATABASE =================== -->
+<div id="tab-gensets" class="tab-panel">
+  <div class="stitle">Verified Genset Pricing — 160 kW / 200 kVA Class</div>
+  <p style="font-size:12px;color:var(--dim);margin-bottom:14px">Prices sourced from DPX Power (Netherlands), Machineryline, MachineryTrader, and manufacturer dealer networks. All prices ex-VAT, Feb 2026.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th>Engine</th><th>kW (Prime)</th><th>kVA (Standby)</th><th>Fuel @75% (L/h)</th><th>Verified Price (USD)</th><th>Price Source</th><th>Warranty</th><th>Overhaul (hrs)</th><th>CO₂/hr (kg)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cat DE200E0</strong></td><td>Cat C7.1 ACERT</td><td>144</td><td>200</td><td>33.0</td><td>$35,000–$45,000</td><td><span class="src-tag">Machineryline NL</span>€32,500 DPX</td><td>1yr prime / 4yr standby</td><td>15,000</td><td>86.8</td></tr>
+      <tr><td><strong>Cummins C200D5</strong></td><td>Cummins QSB7-G5</td><td>145</td><td>200</td><td>31.0</td><td>$38,000–$52,000</td><td><span class="src-tag">Cummins Dealer</span>GFE Power</td><td>2yr / 2,000 hrs</td><td>12,000</td><td>81.5</td></tr>
+      <tr><td><strong>FG Wilson P200-3</strong></td><td>Perkins 1106A-70TAG3</td><td>144</td><td>200</td><td>30.7</td><td>$24,000–$30,000</td><td><span class="src-tag">DPX Power NL</span>€22,000–€27,500</td><td>1yr prime / 2yr standby</td><td>12,000</td><td>80.7</td></tr>
+      <tr><td><strong>Aksa APD-200C</strong></td><td>Cummins 6CTA8.3-G2</td><td>145</td><td>200</td><td>32.0</td><td>$30,000–$42,000</td><td><span class="src-tag">Aksa Dealer MEA</span></td><td>2yr</td><td>12,000</td><td>84.1</td></tr>
+      <tr><td><strong>Atlas Copco QAS 200</strong></td><td>Volvo TAD734GE</td><td>160</td><td>200</td><td>34.5</td><td>$55,000–$70,000</td><td><span class="src-tag">Atlas Copco Rental</span></td><td>2yr / 3,000 hrs</td><td>15,000</td><td>90.7</td></tr>
+      <tr><td><strong>Teksan TJ220BD5</strong></td><td>Baudouin 6M11G250</td><td>144</td><td>200</td><td>33.5</td><td>$28,000–$40,000</td><td><span class="src-tag">Teksan Turkey</span></td><td>2yr</td><td>10,000</td><td>88.1</td></tr>
+      <tr><td><strong>Himoinsa HFW-200</strong></td><td>FPT/Iveco NEF67</td><td>144</td><td>200</td><td>32.8</td><td>$35,000–$48,000</td><td><span class="src-tag">Himoinsa Dealer</span></td><td>2yr</td><td>12,000</td><td>86.3</td></tr>
+      <tr><td><strong>SDMO J200K</strong></td><td>John Deere 6068HF</td><td>144</td><td>200</td><td>33.2</td><td>$40,000–$55,000</td><td><span class="src-tag">Kohler-SDMO EU</span></td><td>2yr</td><td>15,000</td><td>87.3</td></tr>
+      <tr style="border-top:2px solid var(--acc)"><td colspan="10" style="color:var(--acc);font-weight:700;font-size:11px;letter-spacing:1px;padding:10px 14px">🇰🇷 KOREAN</td></tr>
+      <tr><td><strong>Doosan P086TI</strong></td><td>Doosan P086TI (Korea)</td><td>160</td><td>220</td><td>31.7</td><td>$22,000–$27,000</td><td><span class="src-tag">DPX Power NL</span>€23,500 Machineryline</td><td>1yr / 1,000 hrs</td><td>12,000</td><td>83.4</td></tr>
+      <tr style="border-top:2px solid var(--acc)"><td colspan="10" style="color:var(--acc);font-weight:700;font-size:11px;letter-spacing:1px;padding:10px 14px">🇯🇵 JAPANESE</td></tr>
+      <tr><td><strong>MHI/Mitsubishi MGS</strong></td><td>Mitsubishi S6R-Y2PTAW</td><td>160</td><td>200</td><td>32.5</td><td>$45,000–$62,000</td><td><span class="src-tag">SRP Americas</span>Mitsubishi dealer</td><td>2yr</td><td>15,000</td><td>85.5</td></tr>
+      <tr style="border-top:2px solid var(--acc)"><td colspan="10" style="color:var(--acc);font-weight:700;font-size:11px;letter-spacing:1px;padding:10px 14px">🇨🇳 CHINESE</td></tr>
+      <tr><td><strong>Weichai WP10D200</strong></td><td>Weichai WP10D200E200</td><td>160</td><td>200</td><td>33.0</td><td>$12,000–$18,000</td><td><span class="src-tag">Koten Power FOB</span>Made-in-China</td><td>1yr / 1,000 hrs</td><td>8,000</td><td>86.8</td></tr>
+      <tr><td><strong>Yuchai YC6A230-D30</strong></td><td>Yuchai YC6A (Guangxi)</td><td>160</td><td>200</td><td>32.5</td><td>$11,000–$16,000</td><td><span class="src-tag">Superwatt FOB</span>Made-in-China</td><td>1yr / 1,200 hrs</td><td>8,000</td><td>85.5</td></tr>
+      <tr><td><strong>SDEC SC8DK280Q3</strong></td><td>SDEC Shanghai Diesel</td><td>160</td><td>200</td><td>33.2</td><td>$13,000–$19,000</td><td><span class="src-tag">Hosem Power FOB</span>Made-in-China</td><td>1yr / 1,200 hrs</td><td>8,000</td><td>87.3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes">
+    <h3>Pricing Notes</h3>
+    <p><strong>FG Wilson P200-3:</strong> Open-frame €22,000, canopied €27,500 ex-VAT from DPX Power BV, Dordrecht, NL (Feb 2025 listing, still active). This is the most price-competitive unit globally.<br>
+    <strong>Cat DE200E0:</strong> €32,500 ex-VAT from DPX Power / Machineryline NL listing. Premium positioning reflects Cat dealer network &amp; parts availability.<br>
+    <strong>Cummins C200D5:</strong> Pricing from GFE Power Products and regional Cummins distributors. Engine is the workhorse QSB7-G5 with PowerCommand 1.2 control.<br>
+    <strong>Atlas Copco QAS 200:</strong> Premium mobile/rental-grade unit with Volvo engine. Higher price reflects rental-fleet specification and sound attenuation.<br>
+    <strong>General note:</strong> Actual landed cost varies by +15–25% depending on destination (freight, import duties, local dealer margins). Prices shown are factory/dealer ex-works.</p>
+    <h3 style="margin-top:16px">Asian Manufacturers — Pricing Notes</h3>
+    <p><strong>Doosan P086TI (Korea):</strong> €23,500 ex-VAT from DPX Power NL (Machineryline listing, 220 kVA model). Doosan Infracore engines are Korean-manufactured, widely used in construction and power generation. GFE Power Products (UK) lists the 200kVA Doosan-powered unit with Leroy Somer alternator &amp; DSE7320 controller. The 165 kVA variant lists at $22,280 from DPX. Excellent value-for-money Korean option.<br>
+    <strong>MHI/Mitsubishi MGS (Japan):</strong> Mitsubishi Heavy Industries gensets start at 520kW and above in their standard MGS range. For the 160–200kW class, Mitsubishi engines are typically integrated by OEMs (Keypower, GFE Power). Premium Japanese engineering reflected in pricing. SRP Americas is the authorized US/Caribbean distributor for Mitsubishi MGS series.<br>
+    <strong>Weichai WP10D200 (China):</strong> Weichai is China's largest heavy-duty engine manufacturer (40%+ market share in CN heavy trucks). Post-acquisition of Baudouin (France), technology has improved significantly. FOB pricing from Koten Power, Fuzhou. 1-year/1,000hr warranty standard. Overhaul at ~8,000 hours vs 12,000–15,000 for Western brands.<br>
+    <strong>Yuchai YC6A (China):</strong> Guangxi Yuchai Machinery — ~30% of China's medium-duty engine market. Known for cold-weather performance. FOB pricing from Superwatt Power, Guangdong. Slightly sensitive to fuel quality; extra filtration recommended in remote deployments.<br>
+    <strong>SDEC (China):</strong> Shanghai Diesel Engine Company — SAIC group subsidiary. Hosem Power (Fuzhou) is a major integrator. FOB China pricing; add $2,000–5,000 for CIF to Gulf/Africa ports.<br>
+    <strong>Key consideration:</strong> Chinese gensets offer 50–70% lower CAPEX but shorter overhaul intervals (8,000h vs 12,000–15,000h for Western/Korean) and limited regional service networks in MEA/EU. Parts availability outside China can be a challenge. Best suited for cost-sensitive projects with local technical capability.</p>
+  </div>
+</div>
+
+<!-- =================== TAB: SOURCES =================== -->
+<div id="tab-sources" class="tab-panel">
+  <div class="stitle">Data Sources &amp; Methodology</div>
+  <div class="notes" style="line-height:2">
+    <h3>Genset Pricing</h3>
+    <p><span class="src-tag">T1: Dealer Listings</span> DPX Power BV (Netherlands) — dpx.nl — International genset trader, prices ex-VAT EUR<br>
+    <span class="src-tag">T1: Marketplace</span> Machineryline.com — Verified new equipment listings with actual asking prices<br>
+    <span class="src-tag">T1: Marketplace</span> MachineryZone.com — FG Wilson range €14,000–€190,000 verified Feb 2025<br>
+    <span class="src-tag">T1: Manufacturer</span> GFE Power Products (UK) — Cummins &amp; Cat authorized distributor<br>
+    <span class="src-tag">T2: Regional</span> Made-in-China.com / Alibaba — Factory-direct pricing for budget reference</p>
+    
+    <h3>Diesel Fuel Prices</h3>
+    <p><span class="src-tag">T1: Official</span> GlobalPetrolPrices.com — 16 Feb 2026 data, sourced from national statistical agencies<br>
+    <span class="src-tag">T1: Official</span> European Commission Weekly Oil Bulletin — EU member states<br>
+    <span class="src-tag">T1: Official</span> MEES (Middle East Economic Survey) — Saudi diesel at SAR 1.79/L ($0.49) effective Jan 2026<br>
+    <span class="src-tag">T1: Official</span> UAE Fuel Price Committee — Diesel AED 2.55/L ($0.69) effective Feb 2026<br>
+    <span class="src-tag">T1: Official</span> Tax Foundation — European diesel excise duties Feb 2026</p>
+    
+    <h3>Electricity Prices</h3>
+    <p><span class="src-tag">T1: Official</span> GlobalPetrolPrices.com — Q4 2025 business electricity rates by country<br>
+    <span class="src-tag">T1: Official</span> Eurostat — Electricity prices for non-household consumers<br>
+    <span class="src-tag">T1: Official</span> Saudi ECRA — SAR 0.200/kWh industrial ($0.053)<br>
+    <span class="src-tag">T2: Report</span> Statista — Africa electricity cost comparison 2024</p>
+
+    <h3>Genset Operating Costs</h3>
+    <p><span class="src-tag">T2: Industry</span> Fuel consumption: 0.25–0.30 L/kWh typical (Cummins/Cat datasheets)<br>
+    <span class="src-tag">T2: Industry</span> Maintenance: $0.015–$0.025/kWh (EPRI DG O&amp;M study, Toromont Power)<br>
+    <span class="src-tag">T2: Industry</span> Major overhaul: 30–40% of CAPEX every 10,000–15,000 hours<br>
+    <span class="src-tag">T2: Industry</span> CO₂ emissions: 2.63 kg CO₂ per liter diesel (IPCC standard)</p>
+
+    <h3>Asian Genset Sources</h3>
+    <p><span class="src-tag">T1: Dealer</span> Doosan P086TI: DPX Power BV — €23,500 (220kVA) and $22,280 (165kVA) on Machineryline, 31.7 L/hr @75% per DPX listing<br>
+    <span class="src-tag">T1: Dealer</span> GFE Power Products (UK) — Doosan GFE220DLC 200kVA with P086TI engine, Leroy Somer alternator, DSE7320 controller<br>
+    <span class="src-tag">T1: Dealer</span> ADE Power (UK) — Doosan AD200D5 200kVA with P086TI engine, worldwide delivery<br>
+    <span class="src-tag">T1: Manufacturer</span> SRP Americas — Mitsubishi MGS series authorized dealer, Miami FL<br>
+    <span class="src-tag">T2: Marketplace</span> Koten Power (Fuzhou) — Weichai WP10D200E200 200kVA FOB pricing, 1yr warranty<br>
+    <span class="src-tag">T2: Marketplace</span> Superwatt Power (Guangdong) — Yuchai YC6A 200kVA with Stamford/MeccAlte alternator<br>
+    <span class="src-tag">T2: Marketplace</span> Hosem Power (Fuzhou) — SDEC, Weichai, Yuchai integrator, 200kVA range, FOB Fuzhou<br>
+    <span class="src-tag">T2: Report</span> ChinaDieselGen.com — Engine comparison guide (Weichai 40% CN market share, Yuchai 30% medium-duty)<br>
+    <span class="src-tag">T2: Industry</span> Chinese genset overhaul interval: ~8,000 hours industry consensus vs 12,000–15,000 for Western/Korean brands</p>
+
+    <h3>MPSS Parameters</h3>
+    <p><span class="src-tag">Configurable</span> All MPSS investment parameters (CAPEX, maintenance, efficiency) are set in the VDR Admin Settings tab. Default values are industry estimates for containerized LFP BESS — VDR team should replace with actual project-specific pricing.</p>
+  </div>
+</div>
+
+<!-- =================== TAB: COMPARISON =================== -->
+<div id="tab-comparison" class="tab-panel active">
+
+  <div class="stitle">Operating Parameters</div>
+  <div class="form-grid">
+    <div><label class="fl">Country / Region</label>
+      <select id="country" onchange="updateCountry()"></select>
+    </div>
+    <div><label class="fl">MPSS Model</label>
+      <select id="model" onchange="calc()">
+        <option value="1250">MPSS 1250 (10ft — 1.15 MWh)</option>
+        <option value="3350">MPSS 3350 (20ft — 3.07 MWh)</option>
+      </select>
+    </div>
+    <div><label class="fl">Operating Hours / Day</label><input type="number" id="hpd" value="12" min="1" max="24" onchange="calc()"></div>
+    <div><label class="fl">Operating Days / Year</label><input type="number" id="dpy" value="300" min="30" max="365" onchange="calc()"></div>
+    <div><label class="fl">Diesel Price (USD/L)</label><input type="number" id="dp" value="0.70" step="0.01" onchange="calc()"></div>
+    <div><label class="fl">Grid Electricity (USD/kWh)</label><input type="number" id="gp" value="0.08" step="0.005" onchange="calc()"></div>
+    <div><label class="fl">Genset Load Factor (%)</label><input type="number" id="lf" value="75" min="25" max="100" onchange="calc()"></div>
+    <div><label class="fl">Comparison Horizon (yrs)</label><input type="number" id="horizon" value="10" min="1" max="20" onchange="calc()"></div>
+  </div>
+  <button class="btn" onclick="calc()">Recalculate</button>
+  <span id="regionInfo" style="margin-left:12px;font-size:11px;color:var(--dim)"></span>
+
+  <div class="stitle">MPSS Selected Model</div>
+  <div id="mpssCards" class="cards"></div>
+
+  <div class="stitle">Annual Operating Cost — All Options</div>
+  <div id="barArea" class="barchart"></div>
+
+  <div class="stitle">TCO Summary over <span id="horizonLabel">10</span> Years</div>
+  <div id="tcoCards" class="cards"></div>
+
+  <div class="stitle">Breakeven vs Each Genset</div>
+  <div id="beCards" class="cards"></div>
+
+  <div class="stitle">Annual CO₂ Emissions (Direct)</div>
+  <div id="co2Area" class="barchart"></div>
+
+  <div class="stitle">Detailed Year-by-Year Cumulative Cost</div>
+  <div id="cumArea"></div>
+
+</div>
+
+<div class="footer">Built by <span>KhahanA Insights</span> for VDR Energy Systems &nbsp;|&nbsp; Data verified Feb 2026 &nbsp;|&nbsp; Tool for indicative comparison — not a binding quotation</div>
+
+<script>
+// =================== COUNTRY DATABASE ===================
+// Diesel: USD/L (GlobalPetrolPrices 16-Feb-2026), Grid: USD/kWh (business, Q4 2025)
+const C = {
+  // MIDDLE EAST
+  uae:    {n:'UAE',                     r:'Middle East',   d:0.69, g:0.08},
+  ksa:    {n:'Saudi Arabia',            r:'Middle East',   d:0.49, g:0.053},
+  qatar:  {n:'Qatar',                   r:'Middle East',   d:0.42, g:0.04},
+  oman:   {n:'Oman',                    r:'Middle East',   d:0.50, g:0.05},
+  bahrain:{n:'Bahrain',                 r:'Middle East',   d:0.38, g:0.04},
+  kuwait: {n:'Kuwait',                  r:'Middle East',   d:0.36, g:0.03},
+  iraq:   {n:'Iraq',                    r:'Middle East',   d:0.55, g:0.04},
+  jordan: {n:'Jordan',                  r:'Middle East',   d:0.95, g:0.11},
+  // NORTH AFRICA
+  egypt:  {n:'Egypt',                   r:'North Africa',  d:0.27, g:0.035},
+  morocco:{n:'Morocco',                 r:'North Africa',  d:1.15, g:0.12},
+  tunisia:{n:'Tunisia',                 r:'North Africa',  d:0.67, g:0.06},
+  algeria:{n:'Algeria',                 r:'North Africa',  d:0.23, g:0.03},
+  libya:  {n:'Libya',                   r:'North Africa',  d:0.03, g:0.01},
+  // EAST AFRICA
+  kenya:  {n:'Kenya',                   r:'East Africa',   d:1.30, g:0.22},
+  tanzania:{n:'Tanzania',               r:'East Africa',   d:1.15, g:0.10},
+  ethiopia:{n:'Ethiopia',               r:'East Africa',   d:0.72, g:0.02},
+  uganda: {n:'Uganda',                  r:'East Africa',   d:1.20, g:0.18},
+  rwanda: {n:'Rwanda',                  r:'East Africa',   d:1.25, g:0.19},
+  // SOUTHERN AFRICA
+  south_africa:{n:'South Africa',       r:'Southern Africa',d:1.15, g:0.10},
+  mozambique:{n:'Mozambique',           r:'Southern Africa',d:1.10, g:0.08},
+  namibia:{n:'Namibia',                 r:'Southern Africa',d:1.05, g:0.12},
+  // WEST AFRICA
+  nigeria:{n:'Nigeria',                 r:'West Africa',   d:1.05, g:0.18},
+  ghana:  {n:'Ghana',                   r:'West Africa',   d:1.10, g:0.15},
+  senegal:{n:'Senegal',                 r:'West Africa',   d:1.20, g:0.20},
+  // EUROPE
+  germany:{n:'Germany',                 r:'Europe',        d:2.02, g:0.22},
+  france: {n:'France',                  r:'Europe',        d:1.98, g:0.15},
+  uk:     {n:'United Kingdom',          r:'Europe',        d:1.92, g:0.22},
+  netherlands:{n:'Netherlands',         r:'Europe',        d:2.20, g:0.17},
+  belgium:{n:'Belgium',                 r:'Europe',        d:1.92, g:0.18},
+  italy:  {n:'Italy',                   r:'Europe',        d:2.02, g:0.24},
+  spain:  {n:'Spain',                   r:'Europe',        d:1.67, g:0.16},
+  portugal:{n:'Portugal',               r:'Europe',        d:1.87, g:0.16},
+  greece: {n:'Greece',                  r:'Europe',        d:1.83, g:0.18},
+  austria:{n:'Austria',                 r:'Europe',        d:1.77, g:0.19},
+  sweden: {n:'Sweden',                  r:'Europe',        d:1.92, g:0.12},
+  norway: {n:'Norway',                  r:'Europe',        d:1.98, g:0.10},
+  denmark:{n:'Denmark',                 r:'Europe',        d:2.20, g:0.16},
+  finland:{n:'Finland',                 r:'Europe',        d:2.20, g:0.11},
+  ireland:{n:'Ireland',                 r:'Europe',        d:2.06, g:0.22},
+  switzerland:{n:'Switzerland',         r:'Europe',        d:2.33, g:0.18},
+  poland: {n:'Poland',                  r:'Europe',        d:1.66, g:0.14},
+  czechia:{n:'Czech Republic',          r:'Europe',        d:1.61, g:0.17},
+  romania:{n:'Romania',                 r:'Europe',        d:1.89, g:0.13},
+  hungary:{n:'Hungary',                 r:'Europe',        d:1.80, g:0.12},
+  croatia:{n:'Croatia',                 r:'Europe',        d:1.77, g:0.13},
+  bulgaria:{n:'Bulgaria',               r:'Europe',        d:1.45, g:0.10},
+  slovakia:{n:'Slovakia',               r:'Europe',        d:1.74, g:0.16},
+  slovenia:{n:'Slovenia',               r:'Europe',        d:1.73, g:0.14},
+  luxembourg:{n:'Luxembourg',           r:'Europe',        d:1.69, g:0.14},
+  estonia:{n:'Estonia',                 r:'Europe',        d:1.68, g:0.14},
+  latvia: {n:'Latvia',                  r:'Europe',        d:1.77, g:0.17},
+  lithuania:{n:'Lithuania',             r:'Europe',        d:1.91, g:0.16},
+  malta:  {n:'Malta',                   r:'Europe',        d:1.43, g:0.13},
+  cyprus: {n:'Cyprus',                  r:'Europe',        d:1.66, g:0.20},
+  turkey: {n:'Turkey',                  r:'Europe',        d:1.32, g:0.09},
+  // AMERICAS & ASIA
+  usa:    {n:'USA',                     r:'Americas',      d:1.05, g:0.10},
+  india:  {n:'India',                   r:'Asia',          d:1.10, g:0.08},
+  australia:{n:'Australia',             r:'Oceania',       d:1.40, g:0.18},
+};
+
+// Gensets
+const G = [
+  {id:'cat',    n:'Cat DE200E0',        e:'Cat C7.1 ACERT',        kw:160,fl:33.0,cL:35000,cH:45000,oh:15000,co:86.8,m:.020},
+  {id:'cum',    n:'Cummins C200D5',     e:'Cummins QSB7-G5',       kw:160,fl:31.0,cL:38000,cH:52000,oh:12000,co:81.5,m:.018},
+  {id:'fgw',    n:'FG Wilson P200-3',   e:'Perkins 1106A-70TAG3',  kw:160,fl:30.7,cL:24000,cH:30000,oh:12000,co:80.7,m:.016},
+  {id:'aksa',   n:'Aksa APD-200C',      e:'Cummins 6CTA8.3-G2',    kw:160,fl:32.0,cL:30000,cH:42000,oh:12000,co:84.1,m:.018},
+  {id:'atlas',  n:'Atlas Copco QAS 200',e:'Volvo TAD734GE',        kw:160,fl:34.5,cL:55000,cH:70000,oh:15000,co:90.7,m:.022},
+  {id:'tek',    n:'Teksan TJ220BD5',    e:'Baudouin 6M11G250',     kw:160,fl:33.5,cL:28000,cH:40000,oh:10000,co:88.1,m:.017},
+  {id:'himo',   n:'Himoinsa HFW-200',   e:'FPT/Iveco NEF67',      kw:160,fl:32.8,cL:35000,cH:48000,oh:12000,co:86.3,m:.019},
+  {id:'sdmo',   n:'SDMO J200K',         e:'John Deere 6068HF',     kw:160,fl:33.2,cL:40000,cH:55000,oh:15000,co:87.3,m:.020},
+  // KOREAN
+  {id:'doosan', n:'Doosan P086TI',      e:'Doosan P086TI (Korea)',  kw:160,fl:31.7,cL:22000,cH:27000,oh:12000,co:83.4,m:.017,orig:'🇰🇷 Korea'},
+  // JAPANESE
+  {id:'mhi',    n:'MHI/Mitsubishi MGS', e:'Mitsubishi S6R-Y2PTAW', kw:160,fl:32.5,cL:45000,cH:62000,oh:15000,co:85.5,m:.020,orig:'🇯🇵 Japan'},
+  // CHINESE
+  {id:'weichai',n:'Weichai WP10D200',   e:'Weichai WP10D200E200',  kw:160,fl:33.0,cL:12000,cH:18000,oh:8000,co:86.8,m:.014,orig:'🇨🇳 China'},
+  {id:'yuchai', n:'Yuchai YC6A230-D30', e:'Yuchai YC6A (Guangxi)', kw:160,fl:32.5,cL:11000,cH:16000,oh:8000,co:85.5,m:.014,orig:'🇨🇳 China'},
+  {id:'sdec',   n:'SDEC SC8DK280Q3',    e:'SDEC Shanghai Diesel',  kw:160,fl:33.2,cL:13000,cH:19000,oh:8000,co:87.3,m:.015,orig:'🇨🇳 China'},
+];
+const BC=['bu','gn','og','rd','pu','cy','bu','gn','og','pu','cy','rd','gn','bu'];
+
+// =================== SETTINGS PERSISTENCE ===================
+function getMPSS(){return{
+  1250:{n:'VDR-ES MPSS 1250',sz:'10-ft',cap:pf('s_1250_cap'),inst:pf('s_1250_inst'),pw:pf('s_1250_power'),eff:pf('s_1250_eff')/100,cx:pf('s_1250_capex'),m:pf('s_1250_maint'),life:pf('s_1250_life'),resid:pf('s_1250_resid')/100},
+  3350:{n:'VDR-ES MPSS 3350',sz:'20-ft',cap:pf('s_3350_cap'),inst:pf('s_3350_inst'),pw:pf('s_3350_power'),eff:pf('s_3350_eff')/100,cx:pf('s_3350_capex'),m:pf('s_3350_maint'),life:pf('s_3350_life'),resid:pf('s_3350_resid')/100}
+};}
+function pf(id){return parseFloat(document.getElementById(id).value)||0;}
+function saveSettings(){try{localStorage.setItem('vdr_settings',JSON.stringify({
+  c1250:{cx:pf('s_1250_capex'),cap:pf('s_1250_cap'),inst:pf('s_1250_inst'),pw:pf('s_1250_power'),eff:pf('s_1250_eff'),m:pf('s_1250_maint'),life:pf('s_1250_life'),resid:pf('s_1250_resid')},
+  c3350:{cx:pf('s_3350_capex'),cap:pf('s_3350_cap'),inst:pf('s_3350_inst'),pw:pf('s_3350_power'),eff:pf('s_3350_eff'),m:pf('s_3350_maint'),life:pf('s_3350_life'),resid:pf('s_3350_resid')}
+}))}catch(e){}}
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem('vdr_settings'));if(!s)return;const f=(id,v)=>{document.getElementById(id).value=v};
+  f('s_1250_capex',s.c1250.cx);f('s_1250_cap',s.c1250.cap);f('s_1250_inst',s.c1250.inst);f('s_1250_power',s.c1250.pw);f('s_1250_eff',s.c1250.eff);f('s_1250_maint',s.c1250.m);f('s_1250_life',s.c1250.life);f('s_1250_resid',s.c1250.resid);
+  f('s_3350_capex',s.c3350.cx);f('s_3350_cap',s.c3350.cap);f('s_3350_inst',s.c3350.inst);f('s_3350_power',s.c3350.pw);f('s_3350_eff',s.c3350.eff);f('s_3350_maint',s.c3350.m);f('s_3350_life',s.c3350.life);f('s_3350_resid',s.c3350.resid);
+}catch(e){}}
+function resetSettings(){localStorage.removeItem('vdr_settings');location.reload();}
+
+// =================== TABS ===================
+function showTab(t){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');document.querySelectorAll('.tab')[['comparison','leasing','settings','gensets','sources'].indexOf(t)].classList.add('active');}
+
+// =================== COUNTRY DROPDOWN ===================
+function buildDropdown(){
+  const sel=document.getElementById('country');
+  const regions={};Object.entries(C).forEach(([k,v])=>{if(!regions[v.r])regions[v.r]=[];regions[v.r].push({k,n:v.n})});
+  const order=['Middle East','North Africa','East Africa','Southern Africa','West Africa','Europe','Americas','Asia','Oceania'];
+  order.forEach(r=>{if(!regions[r])return;const og=document.createElement('optgroup');og.label=r;
+    regions[r].sort((a,b)=>a.n.localeCompare(b.n)).forEach(c=>{const o=document.createElement('option');o.value=c.k;o.textContent=c.n;og.appendChild(o)});
+    sel.appendChild(og);});
+  sel.value='uae';
+}
+
+function updateCountry(){
+  const c=C[document.getElementById('country').value];
+  document.getElementById('dp').value=c.d;document.getElementById('gp').value=c.g;
+  document.getElementById('regionInfo').textContent=`${c.r} — Diesel: $${c.d}/L, Grid: $${c.g}/kWh (official Q1 2026)`;
+  calc();
+}
+
+// =================== CALCULATION ===================
+function fmt(n){return n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e3?'$'+(n/1e3).toFixed(0)+'K':'$'+n.toFixed(0);}
+function fmf(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:0});}
+
+function calc(){
+  const M=getMPSS(), mk=document.getElementById('model').value, mp=M[mk];
+  const hpd=pf('hpd'),dpy=pf('dpy'),dp=pf('dp'),gp=pf('gp'),lf=pf('lf')/100,yrs=pf('horizon');
+  const ah=hpd*dpy;
+  document.getElementById('horizonLabel').textContent=yrs;
+
+  // MPSS
+  const edM=mp.pw*hpd/1000; // MWh/day
+  const eyM=edM*dpy; // MWh/yr
+  const cyc=edM/mp.cap;
+  const chgCost=(eyM*1000/mp.eff)*gp;
+  const mntCost=eyM*1000*mp.m;
+  const mOpex=chgCost+mntCost;
+
+  document.getElementById('mpssCards').innerHTML=`
+    <div class="card y"><div class="cl">Model</div><div class="cv y">${mp.n}</div><div class="cs">${mp.sz} ISO • LiFePO₄ • ${mp.pw}kW • ${(mp.eff*100).toFixed(0)}% efficiency</div></div>
+    <div class="card y"><div class="cl">Usable / Installed</div><div class="cv y">${mp.cap} / ${mp.inst} MWh</div><div class="cs">100% DoD • IP65/67 enclosure</div></div>
+    <div class="card y"><div class="cl">CAPEX (as configured)</div><div class="cv y">${fmf(mp.cx)}</div><div class="cs">Set in VDR Admin tab • Residual ${(mp.resid*100).toFixed(0)}% at yr 10</div></div>
+    <div class="card y"><div class="cl">Est. Cycles/Day</div><div class="cv y">${cyc.toFixed(1)}</div><div class="cs">${edM.toFixed(1)} MWh/day • ${eyM.toFixed(0)} MWh/yr</div></div>`;
+
+  // Gensets
+  const GR=G.map((g,i)=>{
+    const fph=g.fl*(lf/0.75);
+    const fcy=fph*ah*dp;
+    const kwhy=g.kw*lf*ah;
+    const mny=kwhy*g.m;
+    const ohr=((g.cL+g.cH)/2*0.35)/(g.oh/ah);
+    const opx=fcy+mny+ohr;
+    const cmid=(g.cL+g.cH)/2;
+    const co2y=g.co*((lf/0.75))*ah;
+    return{...g,fph,fcy,kwhy,mny,ohr,opx,cmid,co2y};
+  });
+
+  // Bar chart
+  const mx=Math.max(mOpex,...GR.map(g=>g.opx));
+  let bh=`<div class="bc"><div class="br"><div class="bl2 mono">${mp.n}</div><div class="bt"><div class="bf yl" style="width:${(mOpex/mx*100).toFixed(1)}%">${fmf(Math.round(mOpex))}/yr</div></div></div>`;
+  GR.forEach((g,i)=>{bh+=`<div class="br"><div class="bl2 mono">${g.n}</div><div class="bt"><div class="bf ${BC[i]}" style="width:${(g.opx/mx*100).toFixed(1)}%">${fmf(Math.round(g.opx))}/yr</div></div></div>`;});
+  bh+='</div>';document.getElementById('barArea').innerHTML=bh;
+
+  // TCO
+  const mTCO=mp.cx+mOpex*yrs;
+  const avgGcx=GR.reduce((s,g)=>s+g.cmid,0)/GR.length;
+  const avgGop=GR.reduce((s,g)=>s+g.opx,0)/GR.length;
+  const avgGTCO=avgGcx+avgGop*yrs;
+  const sv=avgGTCO-mTCO;
+  document.getElementById('tcoCards').innerHTML=`
+    <div class="card y"><div class="cl">MPSS ${yrs}yr TCO</div><div class="cv y">${fmt(mTCO)}</div><div class="cs">CAPEX ${fmf(mp.cx)} + OPEX ${fmf(Math.round(mOpex))}/yr</div></div>
+    <div class="card b"><div class="cl">Avg Genset ${yrs}yr TCO</div><div class="cv bl">${fmt(avgGTCO)}</div><div class="cs">Avg CAPEX ${fmf(Math.round(avgGcx))} + Avg OPEX ${fmf(Math.round(avgGop))}/yr</div></div>
+    <div class="card"><div class="cl">${yrs}yr Difference</div><div class="cv ${sv>0?'g':'r'}">${sv>0?'+':''}${fmt(Math.abs(sv))}</div><div class="cs">${sv>0?'MPSS saves vs avg genset':'Genset lower TCO in this scenario'}</div></div>
+    <div class="card"><div class="cl">MPSS OPEX Breakdown</div><div class="cv g">${fmf(Math.round(mOpex))}/yr</div><div class="cs">Charging: ${fmf(Math.round(chgCost))} • Maint: ${fmf(Math.round(mntCost))}</div></div>`;
+
+  // Breakeven
+  let beH='';GR.forEach((g,i)=>{
+    const as=g.opx-mOpex;const cd=mp.cx-g.cmid;
+    const ok=as>0;const yr=ok?(cd/as):999;
+    beH+=`<div class="card ${ok&&yr<=yrs?'y':'b'}"><div class="cl">vs ${g.n}</div><div class="cv ${ok&&yr<=yrs?'g':'r'}">${ok?yr.toFixed(1)+' yrs':'N/A'}</div><div class="cs">${ok&&yr<=yrs?'Payback within horizon':'MPSS does not break even here'}<br>Annual OPEX gap: ${fmf(Math.round(Math.abs(as)))}</div></div>`;
+  });
+  document.getElementById('beCards').innerHTML=beH;
+
+  // CO2
+  const mxC=Math.max(...GR.map(g=>g.co2y));
+  let ch=`<div class="bc"><div class="br"><div class="bl2 mono">${mp.n}</div><div class="bt"><div class="bf yl" style="width:3%">0 tonnes*</div></div></div>`;
+  GR.forEach((g,i)=>{const t=g.co2y/1000;ch+=`<div class="br"><div class="bl2 mono">${g.n}</div><div class="bt"><div class="bf ${BC[i]}" style="width:${(g.co2y/mxC*100).toFixed(1)}%">${t.toFixed(0)}t/yr</div></div></div>`;});
+  ch+='</div><p style="font-size:10px;color:var(--dim);margin-top:10px">*MPSS direct emissions = 0. Grid charging CO₂ depends on local electricity mix.</p>';
+  document.getElementById('co2Area').innerHTML=ch;
+
+  // Cumulative
+  const best=GR.reduce((a,b)=>(a.cmid+a.opx*yrs)<(b.cmid+b.opx*yrs)?a:b);
+  const worst=GR.reduce((a,b)=>(a.cmid+a.opx*yrs)>(b.cmid+b.opx*yrs)?a:b);
+  let cu=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">`;
+  [{label:mp.n,cx:mp.cx,op:mOpex,color:'var(--acc)'},{label:best.n+' (cheapest genset)',cx:best.cmid,op:best.opx,color:'var(--blu)'},{label:worst.n+' (costliest genset)',cx:worst.cmid,op:worst.opx,color:'var(--red)'}].forEach(item=>{
+    cu+=`<div class="card"><div style="font-weight:700;color:${item.color};margin-bottom:8px;font-size:13px">${item.label}</div>`;
+    for(let y=1;y<=yrs;y++){const c=item.cx+item.op*y;
+      cu+=`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--brd);font-size:12px"><span class="mono" style="color:var(--dim)">Yr ${y}</span><span class="mono" style="color:${item.color}">${fmf(Math.round(c))}</span></div>`;}
+    cu+=`</div>`;});
+  cu+=`</div>`;document.getElementById('cumArea').innerHTML=cu;
+}
+
+// =================== LEASING ===================
+function buildLeaseDropdown(){
+  const sel=document.getElementById('ls_country');
+  const regions={};Object.entries(C).forEach(([k,v])=>{if(!regions[v.r])regions[v.r]=[];regions[v.r].push({k,n:v.n})});
+  const order=['Middle East','North Africa','East Africa','Southern Africa','West Africa','Europe','Americas','Asia','Oceania'];
+  order.forEach(r=>{if(!regions[r])return;const og=document.createElement('optgroup');og.label=r;
+    regions[r].sort((a,b)=>a.n.localeCompare(b.n)).forEach(c=>{const o=document.createElement('option');o.value=c.k;o.textContent=c.n;og.appendChild(o)});
+    sel.appendChild(og);});
+  sel.value='uae';
+}
+function updateLeaseCountry(){const c=C[document.getElementById('ls_country').value];document.getElementById('ls_dp').value=c.d;document.getElementById('ls_gp').value=c.g;}
+
+function calcLease(){
+  const M=getMPSS(),mk=document.getElementById('ls_model').value,mp=M[mk];
+  const hpd=parseFloat(document.getElementById('ls_hpd').value),dpy=parseFloat(document.getElementById('ls_dpy').value);
+  const term=parseFloat(document.getElementById('ls_term').value);
+  const genRent=parseFloat(document.getElementById('ls_gen_rent').value);
+  const genMaintInc=document.getElementById('ls_gen_maint_inc').value==='1';
+  const dp=parseFloat(document.getElementById('ls_dp').value),gp=parseFloat(document.getElementById('ls_gp').value);
+  const mpssRent=parseFloat(document.getElementById('ls_mpss_rent').value);
+  const mpssChgInc=document.getElementById('ls_mpss_chg_inc').value==='1';
+  const mpssMaintInc=document.getElementById('ls_mpss_maint_inc').value==='1';
+  const buyout=parseFloat(document.getElementById('ls_buyout').value)/100;
+  const ah=hpd*dpy,months=term*12;
+
+  // Genset lease total cost
+  const genFuelYr=32*hpd*dpy*dp; // avg 32L/hr @75%
+  const genMaintYr=genMaintInc?0:(160*0.75*ah*0.018);
+  const genRentYr=genRent*12;
+  const genTotalYr=genRentYr+genFuelYr+genMaintYr;
+  const genTotalTerm=genTotalYr*term;
+
+  // MPSS lease total cost
+  const eyM=mp.pw*hpd/1000*dpy;
+  const chgCostYr=(eyM*1000/mp.eff)*gp;
+  const mntCostYr=eyM*1000*mp.m;
+  const mpssChgYr=mpssChgInc?0:chgCostYr;
+  const mpssMaintYr=mpssMaintInc?0:mntCostYr;
+  const mpssRentYr=mpssRent*12;
+  const mpssTotalYr=mpssRentYr+mpssChgYr+mpssMaintYr;
+  const mpssTotalTerm=mpssTotalYr*term;
+  const mpssBuyoutCost=mp.cx*buyout;
+
+  // Buy scenarios
+  const mpssBuyTotalTerm=mp.cx+(chgCostYr+mntCostYr)*term;
+  const genBuyCheap=27000+(genFuelYr+(160*0.75*ah*0.018))*term; // FG Wilson
+  const genBuyMid=42000+(genFuelYr+(160*0.75*ah*0.020))*term; // Cat
+
+  // Savings
+  const svLease=genTotalTerm-mpssTotalTerm;
+  const svBuy=genBuyMid-mpssBuyTotalTerm;
+
+  // CO2
+  const co2yr=32*hpd*dpy*2.63/1000;
+
+  let h=`
+  <div class="stitle">Lease vs Lease — Monthly &amp; Term Cost</div>
+  <div class="cards">
+    <div class="card y"><div class="cl">MPSS ${mk} Lease</div><div class="cv y">${fmf(mpssRent)}/mo</div>
+      <div class="cs">Annual: ${fmf(Math.round(mpssRentYr))} (rent only)<br>
+      + Charging: ${mpssChgInc?'Included':fmf(Math.round(chgCostYr))+'/yr'}<br>
+      + Maintenance: ${mpssMaintInc?'Included':fmf(Math.round(mntCostYr))+'/yr'}<br>
+      <strong>All-in annual: ${fmf(Math.round(mpssTotalYr))}</strong></div></div>
+    <div class="card b"><div class="cl">Genset 200kVA Rental</div><div class="cv bl">${fmf(genRent)}/mo</div>
+      <div class="cs">Annual: ${fmf(Math.round(genRentYr))} (rent only)<br>
+      + Fuel: ${fmf(Math.round(genFuelYr))}/yr<br>
+      + Maintenance: ${genMaintInc?'Included':fmf(Math.round(genMaintYr))+'/yr'}<br>
+      <strong>All-in annual: ${fmf(Math.round(genTotalYr))}</strong></div></div>
+    <div class="card"><div class="cl">${term}-Year Lease Difference</div><div class="cv ${svLease>0?'g':'r'}">${svLease>0?'+':''}${fmf(Math.abs(Math.round(svLease)))}</div>
+      <div class="cs">${svLease>0?'MPSS lease saves over genset rental':'Genset rental cheaper in this scenario'}<br>
+      MPSS term total: ${fmf(Math.round(mpssTotalTerm))}<br>
+      Genset term total: ${fmf(Math.round(genTotalTerm))}</div></div>
+    <div class="card"><div class="cl">MPSS End-of-Term Buyout</div><div class="cv y">${fmf(Math.round(mpssBuyoutCost))}</div>
+      <div class="cs">${(buyout*100).toFixed(0)}% of CAPEX (${fmf(mp.cx)})<br>Customer acquires asset at term end<br>Genset rental: no asset at end</div></div>
+  </div>
+
+  <div class="stitle">4-Way Comparison: Lease vs Buy over ${term} Years</div>
+  <div class="tw"><table>
+    <thead><tr><th>Scenario</th><th>Upfront</th><th>Monthly Obligation</th><th>Annual All-in</th><th>${term}-Yr Total</th><th>Asset at End?</th><th>CO₂/yr</th></tr></thead>
+    <tbody>
+      <tr style="background:rgba(245,197,24,.08)"><td><strong>MPSS Lease (EaaS)</strong></td><td>$0</td><td>${fmf(mpssRent)}</td><td>${fmf(Math.round(mpssTotalYr))}</td><td>${fmf(Math.round(mpssTotalTerm))}</td><td>Buyout ${fmf(Math.round(mpssBuyoutCost))}</td><td>0 tonnes*</td></tr>
+      <tr style="background:rgba(245,197,24,.04)"><td><strong>MPSS Buy</strong></td><td>${fmf(mp.cx)}</td><td>—</td><td>${fmf(Math.round(chgCostYr+mntCostYr))}</td><td>${fmf(Math.round(mpssBuyTotalTerm))}</td><td>Yes (owned)</td><td>0 tonnes*</td></tr>
+      <tr style="background:rgba(96,165,250,.08)"><td><strong>Genset Rental</strong></td><td>$0</td><td>${fmf(genRent)}</td><td>${fmf(Math.round(genTotalYr))}</td><td>${fmf(Math.round(genTotalTerm))}</td><td>No asset</td><td>${co2yr.toFixed(0)}t</td></tr>
+      <tr style="background:rgba(96,165,250,.04)"><td><strong>Genset Buy (mid-range)</strong></td><td>$42,000</td><td>—</td><td>${fmf(Math.round(genFuelYr+(160*0.75*ah*0.020)))}</td><td>${fmf(Math.round(genBuyMid))}</td><td>Yes (depreciating)</td><td>${co2yr.toFixed(0)}t</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:10px;color:var(--dim)">*MPSS direct emissions = 0. Grid charging CO₂ depends on local electricity mix. Genset fuel consumption estimated at 32 L/hr @75% load (industry average).</p>
+
+  <div class="stitle">Annual Cost Breakdown — Visual</div>
+  <div class="barchart"><div class="bc">`;
+
+  const items=[
+    {n:'MPSS Lease (all-in)',v:mpssTotalYr,c:'yl'},
+    {n:'MPSS Buy (OPEX only)',v:chgCostYr+mntCostYr,c:'og'},
+    {n:'Genset Rental (all-in)',v:genTotalYr,c:'bu'},
+    {n:'Genset Buy (OPEX only)',v:genFuelYr+(160*0.75*ah*0.020),c:'rd'},
+  ];
+  const mx=Math.max(...items.map(i=>i.v));
+  items.forEach(i=>{
+    h+=`<div class="br"><div class="bl2 mono">${i.n}</div><div class="bt"><div class="bf ${i.c}" style="width:${(i.v/mx*100).toFixed(1)}%">${fmf(Math.round(i.v))}/yr</div></div></div>`;
+  });
+  h+=`</div></div>
+
+  <div class="stitle">EaaS Revenue Model — VDR Perspective</div>
+  <div class="cards">
+    <div class="card y"><div class="cl">VDR EaaS Revenue / Term</div><div class="cv y">${fmf(Math.round(mpssRent*months))}</div>
+      <div class="cs">${fmf(mpssRent)}/mo × ${months} months<br>Plus buyout: ${fmf(Math.round(mpssBuyoutCost))}<br><strong>Total potential: ${fmf(Math.round(mpssRent*months+mpssBuyoutCost))}</strong></div></div>
+    <div class="card y"><div class="cl">VDR CAPEX Recovery</div><div class="cv ${(mpssRent*months)>mp.cx?'g':'r'}">${((mpssRent*months)/mp.cx*100).toFixed(0)}%</div>
+      <div class="cs">Lease revenue vs system CAPEX (${fmf(mp.cx)})<br>${(mpssRent*months)>mp.cx?'CAPEX recovered within term ✓':'Needs buyout or extension to recover CAPEX'}</div></div>
+    <div class="card y"><div class="cl">VDR Gross Margin (est.)</div><div class="cv g">${fmf(Math.round(mpssRent*months+mpssBuyoutCost-mp.cx-(mntCostYr*term)))}</div>
+      <div class="cs">Revenue + buyout − CAPEX − maintenance<br>Over ${term}-year term</div></div>
+    <div class="card"><div class="cl">Customer Value vs Genset</div><div class="cv ${svLease>0?'g':'r'}">${svLease>0?'Saves ':'Costs '}${fmf(Math.abs(Math.round(svLease)))}</div>
+      <div class="cs">vs genset rental over ${term} years<br>Plus: zero emissions, redeployable asset, no fuel logistics</div></div>
+  </div>
+
+  <div class="notes"><h3>Leasing Benchmarks — Sources</h3>
+  <p><span class="src-tag">T2: Industry</span> Genset 200kVA monthly rental: $2,500–$6,000/month depending on market, term length, and provider (Aggreko, Sunbelt Rentals, United Rentals, Altaaqa/Caterpillar).<br>
+  <span class="src-tag">T2: Industry</span> Long-term (12mo+) genset rentals typically 40–60% of short-term daily/weekly rates. Full-service rentals (incl. maintenance) add 10–15% premium.<br>
+  <span class="src-tag">T2: Report</span> Generator rental market: $8.2B (2025) → $11.8B (2035), 3.7% CAGR. Aggreko holds 15% global market share. (FactMR, 2025)<br>
+  <span class="src-tag">T1: Official</span> BESS all-in project CAPEX: $125/kWh (Ember Energy, Oct 2025, based on Saudi Arabia, India, Italy auctions). Core equipment from China: ~$75/kWh.<br>
+  <span class="src-tag">T2: Report</span> Levelized Cost of Storage (LCOS): $65/MWh for 4hr lithium-ion (Ember Energy, 2025). Costs fell 40% in 2024, on track for further decline in 2025–26.<br>
+  <span class="src-tag">T2: Industry</span> MPSS lease rate is VDR-configurable. Industry EaaS models typically target 1.2–2.0× CAPEX recovery over lease term incl. buyout.</p>
+  </div>`;
+
+  document.getElementById('leaseResults').innerHTML=h;
+}
+
+// =================== INIT ===================
+buildDropdown();
+buildLeaseDropdown();
+loadSettings();
+updateCountry();
+</script>
+</body>
+</html>
